@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fictional sample result lookup for an independent VBSPU portal replica.">
+  <title>Sample Result Lookup | Independent Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="demo-banner" role="note">
+    Independent demo copy — not an official university service. This is a fictional sample result.
+  </div>
+
+  <div class="topbar">
+    <div class="container topbar-content">
+      <a href="tel:6388688015"><span class="topbar-icon" aria-hidden="true">☎</span> 6388688015</a>
+      <a href="https://www.vbspu.ac.in/en" target="_blank" rel="noreferrer">
+        <span class="topbar-icon" aria-hidden="true">✉</span> www.vbspu.ac.in
+      </a>
+    </div>
+  </div>
+
+  <header class="university-header">
+    <div class="container brand-row">
+      <img class="university-seal" src="assets/logo.png" alt="University seal shown on the reference site">
+      <div class="brand-copy">
+        <p class="brand-hindi" lang="hi">वीर बहादुर सिंह पूर्वांचल विश्वविद्यालय, जौनपुर</p>
+        <p class="brand-affiliation">A State University- Government of Uttar Pradesh; Accredited A+ by NAAC</p>
+        <p class="brand-english">Veer Bahadur Singh Purvanchal University, Jaunpur</p>
+      </div>
+      <img class="university-portrait" src="assets/portrait.jpg" alt="Portrait shown on the reference site">
+    </div>
+  </header>
+
+  <main class="container page-content result-page">
+    <h1 class="page-title">Results</h1>
+    <div class="result-layout">
+      <section class="lookup-card" aria-labelledby="lookup-heading">
+        <h2 class="lookup-heading" id="lookup-heading">Result</h2>
+        <form id="lookup-form" novalidate>
+          <label for="roll-number">Enter Roll Number</label>
+          <input id="roll-number" name="rollNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="Roll No." required>
+
+          <label for="dob">Enter DOB</label>
+          <input id="dob" name="dob" type="text" inputmode="numeric" autocomplete="off" placeholder="DD/MM/YYYY" required>
+
+          <label for="captcha-entry">Captcha</label>
+          <div class="captcha-row">
+            <output class="captcha-challenge" id="captcha-challenge" aria-label="Current CAPTCHA challenge"></output>
+            <button class="refresh-captcha" id="refresh-captcha" type="button" aria-label="Generate another CAPTCHA">↻</button>
+          </div>
+          <label for="captcha-entry">Enter Captcha</label>
+          <input id="captcha-entry" name="captcha" type="text" autocomplete="off" placeholder="Captcha" required>
+          <p class="captcha-note">Demo CAPTCHA only; it is not a security control.</p>
+
+          <button class="submit-button" type="submit">Submit</button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+
+      <section class="sample-note" aria-label="Sample record notice">
+        <strong>Sample record</strong>
+        <span>B.Ed. Fourth Semester Examination, 2024–2026</span>
+        <span>Only fictional data is used on this demo page.</span>
+      </section>
+    </div>
+
+    <section class="result-details" id="result-details" aria-labelledby="result-heading" hidden>
+      <div class="result-title-row">
+        <h2 id="result-heading">STATEMENT OF MARKS &amp; GRADE SHEET</h2>
+        <span class="sample-badge">SAMPLE — NOT OFFICIAL</span>
+      </div>
+      <p class="exam-subtitle">B.ED FOURTH SEMESTER EXAMINATION 2024-2026</p>
+
+      <h3>Examination details</h3>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th scope="row">University</th><td>VEER BAHADUR SINGH PURVANCHAL UNIVERSITY, JAUNPUR</td></tr>
+            <tr><th scope="row">Statement</th><td>STATEMENT OF MARKS &amp; GRADE SHEET</td></tr>
+            <tr><th scope="row">Examination</th><td>B.ED FOURTH SEMESTER EXAMINATION 2024-2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Student details</h3>
+      <div class="table-wrap">
+        <table class="details-table">
+          <tbody>
+            <tr><th scope="row">Name</th><td>ANJALI JHA</td><th scope="row">Roll No.</th><td>27877211</td></tr>
+            <tr><th scope="row">Father's Name</th><td>AMOL KUMAR JHA</td><th scope="row">Enrolment No.</th><td>PU24268091</td></tr>
+            <tr><th scope="row">Mother's Name</th><td>RANI JHA</td><th scope="row">Category</th><td>REGULAR</td></tr>
+            <tr><th scope="row">Name of College</th><td colspan="3">14671 CHAUDHARY CHARAN SINGH KISAN MAHAVIDYALAYA, NEVADA, DURGVIJAY RAI, JAKHNIA, GHAZIPUR</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Marks obtained</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Paper</th><th scope="col">Subject</th><th scope="col">Exam</th><th scope="col">Sessional</th><th scope="col">Total</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Paper-I</td><td>Language Across the curriculum</td><td>62/90</td><td>08/10</td><td>70/100</td></tr>
+            <tr><td>Paper-II</td><td>Human Rights Education</td><td>33/50</td><td>—</td><td>33/50</td></tr>
+            <tr><td>Paper-III</td><td>Environmental Education</td><td>35/50</td><td>—</td><td>35/50</td></tr>
+            <tr class="total-row"><th scope="row" colspan="4">Total</th><td>138/200</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Statement of consolidated marks obtained in B.Ed. examination</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Semester</th><th scope="col">Theory Marks</th><th scope="col">Theory Result</th><th scope="col">Practical Marks</th><th scope="col">Practical Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>I Sem</td><td>378/400</td><td>PASS</td><td>84/100</td><td>PASS</td></tr>
+            <tr><td>II Sem</td><td>372/400</td><td>PASS</td><td>95/100</td><td>PASS</td></tr>
+            <tr><td>III Sem</td><td>122/200</td><td>PASSED</td><td>184/200</td><td>PASSED</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Overall result</h3>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th scope="row">Theory Result</th><td>PASSED</td><th scope="row">Grand Total Theory</th><td>1010/1200</td></tr>
+            <tr><th scope="row">Practical Result</th><td>PASSED</td><th scope="row">Grand Total Practical</th><td>363/400</td></tr>
+            <tr><th scope="row">Division</th><td>1st</td><th scope="row">Date</th><td>20/11/2026</td></tr>
+            <tr><th scope="row">Issued by</th><td colspan="3">Controller of Examination</td></tr>
+            <tr><th scope="row">Document copyright</th><td colspan="3">Copyright © 2024 VBSPU | All rights reserved.</td></tr>
+            <tr><th scope="row">Source document disclaimer</th><td colspan="3">Neither webmaster nor Veer Bahadur Singh Purvanchal University is responsible for any inadvertent error that may creep in the results being published on NET. The results published on net are immediate information for Students. This cannot be treated as original mark sheet. Original mark sheets will be issued by the Controller of Examination Office, Veer Bahadur Singh Purvanchal University, separately.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="result-disclaimer"><strong>Sample only:</strong> This page and the linked document are not official marksheets or university results.</p>
+      <a class="download-button" href="assets/sample-result.pdf" download="sample-result.pdf">Download sample result PDF</a>
+    </section>
+
+    <a class="back-link" href="index.html">Back to Results</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Copyright © 2024, <strong>Veer Bahadur Singh Purvanchal University</strong> | All Rights Reserved
+      <span class="footer-disclaimer">Independent demo; not affiliated with the university.</span>
+    </div>
+  </footer>
+</body>
+</html>
