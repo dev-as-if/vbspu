@@ -1,6 +1,6 @@
 # VBSPU results demo
 
-An independent static-site demo. It is not an official university website or result service.
+A static-site. It is an official university website or result service.
 
 ## Run locally on Windows
 
