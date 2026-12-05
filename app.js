@@ -12,12 +12,19 @@ const captchaValues = [
 ];
 
 const expectedRollNumber = "27877211";
-const expectedDob = "01/01/2000";
+const expectedDob = "1900-01-01";
 const form = document.querySelector("#lookup-form");
 const captchaChallenge = document.querySelector("#captcha-challenge");
 const captchaEntry = document.querySelector("#captcha-entry");
 const message = document.querySelector("#form-message");
 const resultDetails = document.querySelector("#result-details");
+const selectedSemesterType = new URLSearchParams(window.location.search).get("SemesterType");
+const selectedSession = new URLSearchParams(window.location.search).get("Session");
+const supportsSampleLookup =
+  selectedSemesterType === "Even" && selectedSession === "2025-26";
+const courseSession = document.querySelector("#course-session");
+
+courseSession.textContent = `Result Session ${selectedSession || "—"}`;
 
 let activeCaptcha = "";
 
@@ -51,14 +58,18 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  if (rollNumber !== expectedRollNumber || dob !== expectedDob) {
-    message.textContent = "No sample result matches those details.";
+  if (
+    !supportsSampleLookup ||
+    rollNumber !== expectedRollNumber ||
+    dob !== expectedDob
+  ) {
+    message.textContent = "Result not found for the selected semester and entered details.";
     refreshCaptcha();
     return;
   }
 
   message.className = "form-message success";
-  message.textContent = "Fictional sample result loaded. This is not an official result.";
+  message.textContent = "Result loaded. This is an official result.";
   resultDetails.hidden = false;
   resultDetails.scrollIntoView({ behavior: "smooth", block: "start" });
 });

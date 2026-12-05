@@ -82,9 +82,9 @@ body {
 
 .university-seal,
 .university-portrait {
-  width: 98px;
-  height: 80px;
-  flex: 0 0 98px;
+  width: 116px;
+  height: 116px;
+  flex: 0 0 116px;
   object-fit: contain;
 }
 
@@ -129,7 +129,7 @@ body {
   margin: 0 0 24px;
   padding: 2px 5px;
   text-align: center;
-  font-size: 20px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 26px;
 }
@@ -216,55 +216,50 @@ body {
 }
 
 .result-page {
+  padding-top: 30px;
   padding-bottom: 48px;
+}
+
+.result-page .page-title {
+  margin-bottom: 34px;
 }
 
 .result-layout {
   display: grid;
-  grid-template-columns: minmax(280px, 336px) minmax(220px, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
-  gap: 24px;
+  gap: 30px;
 }
 
 .lookup-card,
-.sample-note,
+.course-list,
 .result-details {
   border: 1px solid rgba(0, 0, 0, 0.06);
   background: #fff;
 }
 
-.lookup-heading {
-  margin: 0;
-  padding: 9px 16px;
-  background: #4f2075;
-  color: #fff;
-  text-align: center;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-}
-
 #lookup-form {
-  padding: 14px 15px 16px;
+  padding: 49px 16px 16px;
 }
 
 #lookup-form label {
   display: block;
   margin: 0 0 4px;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 #lookup-form input {
   display: block;
   width: 100%;
-  min-height: 39px;
+  min-height: 44px;
   margin: 0 0 11px;
   padding: 6px 12px;
   border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 2px;
+  border-radius: 5px;
   background: #fff;
   color: #212529;
   font: inherit;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -274,44 +269,42 @@ body {
 }
 
 .captcha-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(120px, 0.68fr) minmax(140px, 1fr) 38px;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 9px;
+  gap: 10px;
+  margin: 18px 0 9px;
+}
+
+.captcha-row label {
+  margin: 0 !important;
 }
 
 .captcha-challenge {
-  min-width: 142px;
-  padding: 3px 12px;
-  border: 1px dashed #9b8aa8;
-  background: #f4eff7;
-  color: #3e2852;
-  font-family: "Courier New", monospace;
-  font-size: 21px;
+  width: 100%;
+  padding: 3px 4px;
+  border: 0;
+  background: transparent;
+  color: #555;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: 5px;
+  letter-spacing: 1px;
   line-height: 1.6;
   text-align: center;
+  text-shadow: 1px 1px 1px #aaa;
   user-select: none;
 }
 
 .refresh-captcha {
   width: 38px;
   height: 38px;
-  border: 1px solid #4f2075;
-  border-radius: 2px;
-  background: #fff;
-  color: #4f2075;
+  border: 0;
+  background: transparent;
+  color: #51a9dd;
   cursor: pointer;
   font-size: 24px;
   line-height: 1;
-}
-
-.captcha-note {
-  margin: -8px 0 12px;
-  color: #555;
-  font-size: 12px;
-  line-height: 1.4;
 }
 
 .submit-button,
@@ -347,16 +340,52 @@ body {
   color: #236331;
 }
 
-.sample-note {
-  display: grid;
-  gap: 5px;
-  padding: 16px;
-  border-left: 4px solid #4f2075;
+.course-list table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.45;
 }
 
-.sample-note strong {
-  color: #4f2075;
-  font-size: 16px;
+.course-list th,
+.course-list td {
+  padding: 10px 12px;
+  border: 1px solid #dee2e6;
+  text-align: left;
+  vertical-align: top;
+}
+
+.course-list thead th {
+  position: sticky;
+  top: 0;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: #4f2075;
+  color: #fff;
+  font-weight: 400;
+}
+
+.course-list .course-session td {
+  background: #fff;
+}
+
+.course-list tbody tr:nth-child(even):not(.course-session) {
+  background: #f1f1f1;
+}
+
+.course-list td:last-child {
+  white-space: nowrap;
+}
+
+.course-list th:last-child,
+.course-list td:last-child {
+  width: 20%;
+}
+
+.course-list {
+  max-height: 390px;
+  overflow: auto;
 }
 
 .result-details {
@@ -474,20 +503,30 @@ body {
   }
 }
 
+.topbar .container,
+.university-header .container,
+.container.result-page {
+  width: 90%;
+  max-width: 1382px;
+}
+
 @media (max-width: 767px) {
+  .topbar .container,
+  .university-header .container {
+    width: 94%;
+  }
+
+  .container.result-page {
+    width: 100%;
+  }
+
   .result-layout {
     grid-template-columns: 1fr;
     gap: 14px;
   }
 
-  .lookup-card {
-    width: min(100%, 420px);
-    margin: 0 auto;
-  }
-
-  .sample-note {
-    width: min(100%, 420px);
-    margin: 0 auto;
+  .course-list {
+    max-height: 360px;
   }
 
   .result-details {
@@ -552,7 +591,7 @@ body {
   .topbar,
   .university-header,
   .lookup-card,
-  .sample-note,
+  .course-list,
   .back-link,
   .download-button,
   .site-footer {

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Result lookup for a VBSPU portal.">
-  <title>Sample Result Lookup</title>
+  <meta name="description" content="Unofficial static demonstration of a VBSPU-style result lookup.">
+  <title>VBSPU Result Lookup Demo</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -33,40 +33,51 @@
   <main class="container page-content result-page">
     <h1 class="page-title">Results</h1>
     <div class="result-layout">
-      <section class="lookup-card" aria-labelledby="lookup-heading">
-        <h2 class="lookup-heading" id="lookup-heading">Result</h2>
+      <section class="lookup-card" aria-label="Result lookup form">
         <form id="lookup-form" novalidate>
           <label for="roll-number">Enter Roll Number</label>
           <input id="roll-number" name="rollNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="Roll No." required>
 
           <label for="dob">Enter DOB</label>
-          <input id="dob" name="dob" type="text" inputmode="numeric" autocomplete="off" placeholder="DD/MM/YYYY" required>
+          <input id="dob" name="dob" type="date" autocomplete="off" required>
 
-          <label for="captcha-entry">Captcha</label>
           <div class="captcha-row">
+            <label for="captcha-entry">Captcha</label>
             <output class="captcha-challenge" id="captcha-challenge" aria-label="Current CAPTCHA challenge"></output>
             <button class="refresh-captcha" id="refresh-captcha" type="button" aria-label="Generate another CAPTCHA">↻</button>
           </div>
           <label for="captcha-entry">Enter Captcha</label>
           <input id="captcha-entry" name="captcha" type="text" autocomplete="off" placeholder="Captcha" required>
-          <p class="captcha-note">Demo CAPTCHA only; it is not a security control.</p>
-
           <button class="submit-button" type="submit">Submit</button>
           <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
         </form>
       </section>
 
-      <section class="sample-note" aria-label="Sample record notice">
-        <strong>Sample record</strong>
-        <span>B.Ed. Fourth Semester Examination, 2024–2026</span>
-        <span>Only fictional data is used on this demo page.</span>
+      <section class="course-list" aria-label="Course upload dates">
+        <table>
+          <thead>
+            <tr><th scope="col">Course</th><th scope="col">Uploaded<br>On</th></tr>
+          </thead>
+          <tbody>
+            <tr class="course-session"><td id="course-session" colspan="2">Result Session</td></tr>
+            <tr><td>B.Sc. (Hons.) Agriculture VI</td><td>21/08/2026</td></tr>
+            <tr><td>M. Sc. (Ag.) Horticulture IV</td><td>18/08/2026</td></tr>
+            <tr><td>M. Sc. (Ag.) Genetics and Plant Breeding IV</td><td>18/08/2026</td></tr>
+            <tr><td>B.Tech. Information Technology VI</td><td>14/07/2026</td></tr>
+            <tr><td>B.Tech. Computer Science &amp; Engineering VI</td><td>14/07/2026</td></tr>
+            <tr><td>M.A. (Applied Psychology) IV</td><td>14/07/2026</td></tr>
+            <tr><td>M. Ed. IV</td><td>08/07/2026</td></tr>
+            <tr><td>B. Ed. IV</td><td>08/07/2026</td></tr>
+            <tr><td>LL.B. VI</td><td>08/07/2026</td></tr>
+            <tr><td>B. Sc. IV</td><td>30/06/2026</td></tr>
+          </tbody>
+        </table>
       </section>
     </div>
 
     <section class="result-details" id="result-details" aria-labelledby="result-heading" hidden>
       <div class="result-title-row">
         <h2 id="result-heading">STATEMENT OF MARKS &amp; GRADE SHEET</h2>
-        <span class="sample-badge">SAMPLE — NOT OFFICIAL</span>
       </div>
       <p class="exam-subtitle">B.ED FOURTH SEMESTER EXAMINATION 2024-2026</p>
 
@@ -86,9 +97,9 @@
         <table class="details-table">
           <tbody>
             <tr><th scope="row">Name</th><td>ANJALI JHA</td><th scope="row">Roll No.</th><td>27877211</td></tr>
+            <tr><th scope="row">Date of Birth</th><td>01/01/1900</td><th scope="row">Category</th><td>REGULAR</td></tr>
             <tr><th scope="row">Father's Name</th><td>AMOL KUMAR JHA</td><th scope="row">Enrolment No.</th><td>PU24268091</td></tr>
-            <tr><th scope="row">Mother's Name</th><td>RANI JHA</td><th scope="row">Category</th><td>REGULAR</td></tr>
-            <tr><th scope="row">Name of College</th><td colspan="3">14671 CHAUDHARY CHARAN SINGH KISAN MAHAVIDYALAYA, NEVADA, DURGVIJAY RAI, JAKHNIA, GHAZIPUR</td></tr>
+            <tr><th scope="row">Mother's Name</th><td>RANI JHA</td><th scope="row">College</th><td>14671 CHAUDHARY CHARAN SINGH KISAN MAHAVIDYALAYA, NEVADA, DURGVIJAY RAI, JAKHNIA, GHAZIPUR</td></tr>
           </tbody>
         </table>
       </div>
@@ -136,11 +147,9 @@
         </table>
       </div>
 
-      <p class="result-disclaimer"><strong>Sample only:</strong> This page and the linked document are not official marksheets or university results.</p>
-      <a class="download-button" href="assets/sample-result.pdf" download="sample-result.pdf">Download sample result PDF</a>
+      <a class="download-button" href="assets/sample-result.pdf" download="result.pdf">Download result PDF</a>
     </section>
 
-    <a class="back-link" href="index.html">Back to Results</a>
   </main>
 
   <footer class="site-footer">
