@@ -12,7 +12,7 @@ const captchaValues = [
 ];
 
 const expectedRollNumber = "27877211";
-const expectedDob = "1900-01-01";
+const expectedDob = "2002-01-04";
 const form = document.querySelector("#lookup-form");
 const captchaChallenge = document.querySelector("#captcha-challenge");
 const captchaEntry = document.querySelector("#captcha-entry");
