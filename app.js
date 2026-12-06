@@ -20,11 +20,18 @@ const message = document.querySelector("#form-message");
 const resultDetails = document.querySelector("#result-details");
 const selectedSemesterType = new URLSearchParams(window.location.search).get("SemesterType");
 const selectedSession = new URLSearchParams(window.location.search).get("Session");
+const isStatementView = new URLSearchParams(window.location.search).get("view") === "statement";
 const supportsSampleLookup =
   selectedSemesterType === "Even" && selectedSession === "2025-26";
 const courseSession = document.querySelector("#course-session");
+const resultPage = document.querySelector(".result-page");
 
 courseSession.textContent = `Result Session ${selectedSession || "—"}`;
+
+if (isStatementView) {
+  resultPage.classList.add("is-statement-view");
+  resultDetails.hidden = false;
+}
 
 let activeCaptcha = "";
 
@@ -68,10 +75,18 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
+  const resultUrl = new URL(window.location.href);
+  resultUrl.searchParams.set("view", "statement");
+  const resultWindow = window.open(resultUrl.toString(), "_blank");
+
+  if (!resultWindow) {
+    message.textContent = "Please allow pop-ups to open your result in a new tab.";
+    return;
+  }
+
+  resultWindow.opener = null;
   message.className = "form-message success";
-  message.textContent = "Result loaded. This is an official result.";
-  resultDetails.hidden = false;
-  resultDetails.scrollIntoView({ behavior: "smooth", block: "start" });
+  message.textContent = "Result opened in a new tab.";
 });
 
 refreshCaptcha();

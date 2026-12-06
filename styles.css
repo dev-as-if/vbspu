@@ -224,6 +224,11 @@ body {
   margin-bottom: 34px;
 }
 
+.result-page.is-statement-view .page-title,
+.result-page.is-statement-view .result-layout {
+  display: none;
+}
+
 .result-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -324,6 +329,12 @@ body {
 .submit-button:hover,
 .download-button:hover {
   background: #3e185c;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .form-message {
